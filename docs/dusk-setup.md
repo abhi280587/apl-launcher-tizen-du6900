@@ -2,6 +2,12 @@
 
 Fork this repository on GitHub, then clone your fork using its HTTPS URL. Open a terminal in the cloned folder. Install Git, Python 3 and Node.js first. The TV build script also needs Bash and zip/unzip.
 
+## What it looks like
+
+![Dusk Home screen](images/dusk-home-screen.png)
+
+This is the laptop preview at 1920×1080. The TV shows the same layout: a clock at top right, your app dock in the middle, and a Suggestions shelf below. The wallpaper is optional and yours to supply, so it is left out here.
+
 ## Preview on a laptop
 
 Run the following command from the repository root.

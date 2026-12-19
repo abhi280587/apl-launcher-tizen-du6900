@@ -2,6 +2,10 @@
 
 This fork includes **Dusk Home**, a standalone launcher tested on a Samsung DU6900 with Tizen 8.0. It provides an editable app dock, Samsung Apps access, discovery shelves, optional wallpaper, and an optional ten-second startup soundtrack.
 
+![Dusk Home screen: app dock with Netflix, Prime Video, Disney+, Apple TV+, YouTube, Spotify, All Apps and Edit, above a Suggestions shelf](docs/images/dusk-home-screen.png)
+
+*Browser preview at 1920×1080. On the TV, the dock and a wallpaper you supply sit on this same layout, and the remote's arrow keys move the highlight.*
+
 **Start with the [fork and laptop setup guide](docs/dusk-setup.md).** A laptop runs the browser preview. Installing on a Samsung TV requires the Tizen SDK and Samsung certificates.
 
 Dusk Home does not replace Tizen or Smart Hub. App launch and wake behavior need testing on each TV. Discovery uses Canadian availability. Automatic Netflix playback history is unavailable in this build.
