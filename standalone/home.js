@@ -32,7 +32,7 @@
         light.style.top = (point[1]-size*.7)/16.88 + "%";
         light.style.width = size/30 + "%";
         light.style.height = size*1.4/16.88 + "%";
-        light.style.setProperty("--period", (3.6 + (i * 7 % 11) * .15) + "s");
+        light.style.setProperty("--period", ((3.6 + (i * 7 % 11) * .15) / .6) + "s");
         light.style.setProperty("--phase", (-8 + point[0]/340 + (i * 5 % 7) * .19) + "s");
         el("castle").appendChild(light);
     });
@@ -300,7 +300,18 @@
         });
     }
     function settings() {
-        dialog("Canadian recommendations", "This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.");
+        dialog("Settings", "This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.");
+        button(menu,"TV memory",function () {
+            dialog("TV memory","Reading available system memory…");
+            try {
+                var info=window.tizen && window.tizen.systeminfo;
+                var total=info.getTotalMemory(), available=info.getAvailableMemory();
+                menu.querySelector("p").textContent="Total RAM: "+Math.round(total/1048576)+" MiB · Available RAM: "+Math.round(available/1048576)+" MiB. System-wide reading, not Dusk Home usage. No pre-install baseline is available.";
+            } catch(e) {
+                menu.querySelector("p").textContent="Memory readings are unavailable on this device.";
+            }
+            finish();
+        });
         var input = document.createElement("input");
         input.type = "password";
         input.autocomplete = "off";
