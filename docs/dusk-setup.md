@@ -43,3 +43,12 @@ Launch Dusk Home explicitly for the first test. Samsung's last-app startup setti
 ## Verify changes before publishing
 
 Run `node tools/test-opening.cjs`, `python3 tools/check.py` and `git diff --check`. Inspect `git diff --cached` before committing. Never force-add ignored files. Build outputs, connection settings, certificates, private media and local chart downloads stay private.
+
+
+## Reopen Dusk Home from Samsung Home
+
+Press Home on the remote, open Apps, find Dusk Home in your installed apps, and choose Open. If the TV offers Add to Home for the app, use it to keep a shortcut on Samsung Home. The exact menu depends on the TV software.
+
+If Dusk Home is missing from installed apps, reconnect the developer tools and check the app inventory before reinstalling. Reinstallation clears Dusk Home settings. Do not reset Smart Hub.
+
+The top-left Settings button opens recommendation settings. Press Up from the main dock to reach it, Enter to open it, and Back to close it. Down returns to the dock.
