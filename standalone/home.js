@@ -2,7 +2,7 @@
     "use strict";
     function el(id) { return document.getElementById(id); }
     var api = window.tizen && window.tizen.application;
-    var rails = [el("dock"), el("picks")], menu = el("menu");
+    var rails = [el("dock"), el("picks")], menu = el("menu"), gear = el("gear"), fromGear = false;
     var catalog = window.APL_CATALOG, favorites = ["netflix","primevideo","disneyplus","appletv","youtube","spotify"];
     var order = favorites.map(function (key) { return "catalog:" + key; });
     var draft = null, moving = null, beforeMove = null;
@@ -68,6 +68,7 @@
         menu.hidden = true;
         menu.textContent = "";
         menu.className = "";
+        if (fromGear) { fromGear = false; gear.focus(); message("Settings"); return; }
         focus(row,positions[row]);
     }
     function dialog(title,detail) {
@@ -422,7 +423,14 @@
             }
             return;
         }
+        if (document.activeElement === gear) {
+            if (back || k === 40) { e.preventDefault(); focus(0,positions[0]); }
+            else if (k === 13) { e.preventDefault(); if (!e.repeat) gear.click(); }
+            else if (k >= 37 && k <= 40) e.preventDefault();
+            return;
+        }
         if (draft && editKey(k,back)) { e.preventDefault(); return; }
+        if (!draft && row === 0 && k === 38) { e.preventDefault(); gear.focus(); message("Settings"); return; }
         var rail = rails[row], count = rail.children.length;
         if (back) {
             e.preventDefault();
@@ -441,6 +449,7 @@
             if (!e.repeat) rail.children[positions[row]].click();
         }
     });
+    gear.onclick = function () { fromGear = true; settings(); };
     setInterval(function () { if (!document.hidden) updateCharts(); },3600000);
     refresh();
 })();
