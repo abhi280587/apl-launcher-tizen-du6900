@@ -1,0 +1,81 @@
+* { box-sizing:border-box }
+body { margin:0; background:#030914; color:white; overflow:hidden; font:500 1.5vw -apple-system,Arial,sans-serif }
+#castle { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max(100vw,177.725vh); height:max(56.267vw,100vh); background:url(castle.local.jpg) center/100% 100% }
+#castle i {
+  position:absolute;
+  background:radial-gradient(ellipse,#22130888 0%,#1e100641 22%,transparent 52%);
+  pointer-events:none;
+}
+#castle i::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse,#fffce2 3%,#ffe18ddb 13%,#ffb33278 29%,#ff941832 46%,transparent 70%);
+  animation:shimmer var(--period) ease-in-out var(--phase) infinite;
+}
+@keyframes shimmer {
+  0%,100% { opacity:.28; transform:scale(.79) }
+  19% { opacity:.82; transform:scale(1.03) }
+  29% { opacity:.56; transform:scale(.94) }
+  44% { opacity:.96; transform:scale(1.12) }
+  63% { opacity:.39; transform:scale(.85) }
+  76% { opacity:.65; transform:scale(.97) }
+}
+body:before,body:after { content:""; position:fixed; inset:0; pointer-events:none }
+body:after { background:linear-gradient(#0005,transparent 24%,transparent 56%,#020a1690 74%,#030914 100%); z-index:1 }
+header,main { position:absolute; z-index:2; left:5vw; right:5vw }
+header { display:flex; align-items:center; justify-content:flex-end; gap:1.3vw; top:5vh; text-shadow:0 2px 8px #000 }
+time { font-size:2.1vw; font-weight:600; padding-left:1.3vw; border-left:1px solid #ffffff60 }
+main { top:69vh; transition:transform .48s cubic-bezier(.2,.75,.25,1) }
+body.browse main { transform:translateY(-16vw) }
+body.browse:after { background:linear-gradient(#03091455,#030914ee 45%,#030914) }
+.rail { display:flex; gap:1.2vw; padding:1.3vw; overflow:hidden; align-items:center }
+#dock { border-radius:2vw; background:linear-gradient(120deg,#dbeeff38,#8eb3d121); border:1px solid #ffffff45; box-shadow:0 1vw 3vw #0004,inset 0 1px #ffffff22; backdrop-filter:blur(20px) }
+button { position:relative; border:0; border-radius:1vw; padding:0; flex:none; width:11.42vw; height:6.65vw; background:#233850; color:white; font:600 1.28vw -apple-system,Arial,sans-serif; overflow:hidden; transition:transform .2s,box-shadow .2s; cursor:pointer }
+button:focus { outline:none; box-shadow:0 0 0 .2vw #fff,0 .6vw 1.4vw #0008; transform:scale(1.06); z-index:1 }
+button img { width:100%; height:100%; object-fit:cover; display:block }
+.store { background:linear-gradient(135deg,#1486eb,#1646ca); font-size:1.05vw }
+.store:before { content:""; display:block; margin:0 auto .65vw; width:2.2vw; height:2.2vw; background:radial-gradient(circle,#fff 53%,transparent 55%) 0 0 / 50% 50% }
+#status { text-align:center; height:3.8vw; padding-top:1vw; text-shadow:0 1px 5px #000 }
+section { margin-bottom:.7vw }
+h2 { margin:0; font-size:1.85vw; letter-spacing:-.05vw }
+section .rail { margin:0 -1.3vw }
+section button { text-align:left; width:21.6vw; height:10.4vw; padding:1.2vw; display:flex; flex-direction:column; justify-content:flex-end; font-size:1.52vw; letter-spacing:-.03vw; text-shadow:0 1px 5px #000 }
+section small { font:500 1.1vw -apple-system,Arial,sans-serif; margin-top:.4vw; opacity:.85 }
+section svg { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+section button { isolation:isolate }
+#menu:not([hidden]) { position:fixed; inset:0; background:#040917ed; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1vw; z-index:5 }
+#menu button { width:30vw; height:4vw }
+#menu p { margin:0 0 1vw; color:#c7d5e6 }
+@media(prefers-reduced-motion:reduce) { #castle i::after {animation:none; opacity:.56} main,button {transition:none} }
+#menu input { width:30vw; padding:.9vw; font:inherit; border-radius:.7vw; border:0 }
+#menu :focus { outline:.2vw solid #b7e4ff; outline-offset:.15vw }
+.rail {position:relative}
+@media (min-aspect-ratio: 19/10) { body.browse main { transform:translateY(calc(-69vh + 100vh - 31vw)) } body.browse header { visibility:hidden } }
+#dock > :first-child { margin-left:auto }
+#dock > :last-child { margin-right:auto }
+#dock > .store, #dock > .edit { width:7.4vw; font-size:1.05vw }
+#dock > button:not(.store):not(.edit) { width:10.62vw; overflow-wrap:anywhere }
+.edit { background:linear-gradient(135deg,#48607c,#25364c) }
+.edit::before { content:""; display:block; width:2.2vw; height:2.2vw; margin:0 auto .65vw; background:currentColor; clip-path:polygon(1% 99%,7% 75%,78% 4%,85% 3%,97% 15%,96% 22%,25% 93%) }
+.editing .edit { background:#14765b }
+.editing .edit::before { clip-path:polygon(0 52%,12% 40%,38% 66%,88% 16%,100% 28%,38% 90%) }
+#dock.editing { border-color:#9acffb }
+#dock .moving:focus { transform:translateY(-.35vw) scale(1.08); box-shadow:0 0 0 .26vw #ffd578,0 .7vw 1.5vw #0009 }
+.grid [aria-pressed]::after { position:absolute; top:.6vw; right:.6vw; content:"+"; color:white; background:#132137bc; border:.1vw solid white; border-radius:50%; width:2vw; line-height:2vw; font-size:1.45vw }
+.grid [aria-pressed=true]::after { content:"✓"; background:#167455 }
+#dock.editing + #status { font-size:1.22vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#menu p { max-width:62vw; line-height:1.45; text-align:center }
+#menu.library { background:linear-gradient(160deg,#0c2639f7,#070e20fa); gap:.6vw }
+#menu.library h2 { font-size:2.6vw }
+.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1.65vw; overflow-y:auto; max-height:74vh; padding:1.6vw; scrollbar-width:none }
+#menu .grid button { width:15.5vw; height:8.8vw; scroll-margin:1.3vw; overflow-wrap:anywhere }
+#menu .grid .store { font-size:1.25vw }
+section button img { position:absolute; inset:0; z-index:-2 }
+section button img + * { pointer-events:none }
+section button span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; line-height:1.12 }
+section button::before { content:""; position:absolute; inset:0; background:linear-gradient(transparent 10%,#07101a55 40%,#030a15f5); z-index:-1 }
+section h2 small { float:right; color:#bac5d1; font-size:1vw; letter-spacing:0 }
+#menu small { font-size:1vw }
+
+header,main { transition:opacity .62s ease,transform .48s cubic-bezier(.2,.75,.25,1) }
+@media(prefers-reduced-motion:reduce) { header,main {transition:none} }
+

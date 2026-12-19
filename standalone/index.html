@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dusk Home</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<audio id="theme" preload="auto" src="opening.local.wav"></audio>
+<div id="castle" aria-hidden="true"></div>
+<header><span id="date"></span><time></time></header>
+<main>
+  <div id="dock" class="rail" role="group" aria-label="Apps"></div>
+  <div id="status" role="status">Finding apps…</div>
+  <section><h2>Suggestions <small id="source"></small></h2><div id="picks" class="rail"></div></section>
+</main>
+<div id="menu" role="dialog" aria-modal="true" hidden></div>
+<script src="catalog.js"></script>
+<script src="charts/seed.js"></script>
+<script src="discovery.js"></script>
+<script src="home.js"></script>
+<script src="opening.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://example.invalid/dusk-home" version="0.4.3" viewmodes="maximized">
+    <tizen:application id="DuskHome01.Home" package="DuskHome01" required_version="8.0"/>
+    <tizen:profile name="tv"/>
+    <name>Dusk Home</name>
+    <icon src="icon.png"/>
+    <content src="index.html"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+    <tizen:privilege name="http://tizen.org/privilege/packagemanager.info"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <access origin="https://api.themoviedb.org"/>
+    <access origin="https://image.tmdb.org"/>
+    <access origin="https://www.netflix.com"/>
+    <access origin="https://dnm.nflximg.net"/>
+    <tizen:setting background-support="disable" hwkey-event="enable"/>
+    <tizen:content-security-policy>default-src 'self'; connect-src https://api.themoviedb.org https://www.netflix.com; img-src 'self' https://image.tmdb.org https://dnm.nflximg.net; object-src 'none'</tizen:content-security-policy>
+</widget>

@@ -57,3 +57,21 @@ android/homebutton/src/main/res/drawable/banner.png
 *.apk
 *.jks
 *.keystore
+
+# Private TV connection settings
+/device.local.json
+
+# Private read-only TV snapshots
+/tv-backups/
+
+# User-supplied local artwork
+/standalone/castle.local.jpg
+
+# Private launcher soundtrack
+/standalone/opening.local.wav
+
+# Local editor state and private runtime files
+/.vscode/
+.env
+.env.*
+*.local.json

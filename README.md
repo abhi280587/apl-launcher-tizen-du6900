@@ -1,3 +1,17 @@
+# Dusk Home for Samsung Tizen
+
+This fork includes **Dusk Home**, a standalone launcher tested on a Samsung DU6900 with Tizen 8.0. It provides an editable app dock, Samsung Apps access, discovery shelves, optional wallpaper, and an optional ten-second startup soundtrack.
+
+**Start with the [fork and laptop setup guide](docs/dusk-setup.md).** A laptop runs the browser preview. Installing on a Samsung TV requires the Tizen SDK and Samsung certificates.
+
+Dusk Home does not replace Tizen or Smart Hub. App launch and wake behavior need testing on each TV. Discovery uses Canadian availability. Automatic Netflix playback history is unavailable in this build.
+
+[Rollback instructions](docs/rollback-dusk.md) describe returning to Smart Hub and restoring a prior signed Dusk Home package.
+
+The documentation below describes the upstream APL Launcher. Its rooting, automatic updates, Home-button integration, and debloating features do not describe the standalone Dusk Home build. Use `tools/build-standalone.sh` for this fork's standalone version.
+
+---
+
 <div align="center">
 
 # APL Launcher
